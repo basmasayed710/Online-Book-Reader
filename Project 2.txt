@@ -1,0 +1,143 @@
+﻿#include<iostream>
+#include<vector>
+using namespace std;
+
+
+class ReaderSession {
+private:
+    string book_name;
+    int page;
+
+
+public:
+    string Get_Name_Book() {
+        return book_name;
+    }
+
+
+    void Set_Name_Book(string n) {
+        book_name = n;
+    }
+
+
+    int Get_Page() {
+        return page;
+    }
+
+
+    void Set_Page(int p) {
+        page = p;
+    }
+};
+
+
+class Book {
+private:
+    string book_name;
+    string author_name;
+
+
+public:
+    string Get_Book_Name() {
+        return book_name;
+    }
+
+
+    void Set_Book_Name(string name) {
+        book_name = name;
+    }
+
+
+    string Get_Author_Name() {
+        return author_name;
+    }
+
+
+    void Set_Author_Name(string x) {
+        author_name = x;
+    }
+};
+
+
+
+
+class User {
+private:
+    string name;
+    vector<ReaderSession> sessions;
+
+
+public:
+    string Get_Name() {
+        return name;
+    }
+
+
+    void Set_Name(string m) {
+        name = m;
+    }
+
+
+    void SearchBook(Book my_book) {
+        if (sessions.size() > 0) {
+            for (int i = 0; i < sessions.size(); i++) {
+                if (my_book.Get_Book_Name() == sessions[i].Get_Name_Book())
+                    return;
+            }
+        }
+
+
+        ReaderSession new_session;
+        new_session.Set_Name_Book(my_book.Get_Book_Name());
+        new_session.Set_Page(1);
+        sessions.push_back(new_session);
+    }
+
+
+    void PrintSessions() {
+        for (int i = 0; i < sessions.size(); i++) {
+            cout << sessions[i].Get_Name_Book() << endl;
+            cout << sessions[i].Get_Page() << endl;
+        }
+    }
+};
+
+
+int main() {
+    vector<Book> books;
+    vector<User> users;
+    int books_size;
+    cin >> books_size;
+
+
+    for (int i = 0; i < books_size; i++) {
+        Book new_book;
+        string w, z;
+        cin >> w >> z;
+        new_book.Set_Book_Name(w);
+        new_book.Set_Author_Name(z);
+        books.push_back(new_book);
+    }
+
+
+    int users_size;
+    cin >> users_size;
+    for (int i = 0; i < users_size; i++) {
+        User new_user;
+        string a;
+        cin >> a;
+        new_user.Set_Name(a);
+        users.push_back(new_user);
+
+
+        int index;
+        cin >> index;
+        if (index < books_size)
+            users[i].SearchBook(books[index]);
+        users[i].PrintSessions();
+        cout << "_____" << endl;
+    }
+
+
+    return 0;
+}
